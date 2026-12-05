@@ -3,7 +3,13 @@ import { config } from "@/data/config";
 import { Resend } from "resend";
 import { z } from "zod";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// created on first use, so a missing key disables the contact form instead of breaking the build
+let resend: Resend | null = null;
+function getResend() {
+  if (!process.env.RESEND_API_KEY) return null;
+  resend ??= new Resend(process.env.RESEND_API_KEY);
+  return resend;
+}
 
 const rateLimit = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_MAX = 3;
@@ -41,8 +47,13 @@ export async function POST(req: Request) {
     if (!zodSuccess)
       return Response.json({ error: zodError?.message }, { status: 400 });
 
-    const { data: resendData, error: resendError } = await resend.emails.send({
-      from: "Porfolio <onboarding@resend.dev>",
+    const client = getResend();
+    if (!client) {
+      return Response.json({ error: "The contact form isn't set up yet. Please email me directly." }, { status: 503 });
+    }
+
+    const { data: resendData, error: resendError } = await client.emails.send({
+      from: "Portfolio <onboarding@resend.dev>",
       to: [config.email],
       subject: "Contact me from portfolio",
       react: EmailTemplate({

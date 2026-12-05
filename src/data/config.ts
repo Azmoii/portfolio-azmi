@@ -27,7 +27,7 @@ const config = {
   // Contact-form messages are delivered to this address — keep it correct.
   email: "muhdazmi04@gmail.com",
   // Your live website address once deployed (used for SEO links).
-  site: "https://your-portfolio.example.com", // TODO
+  site: "https://muhdazmi.vercel.app",
 
   // GitHub stars button in the header — leave empty to hide it.
   githubUsername: "",
