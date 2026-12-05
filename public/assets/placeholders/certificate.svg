@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+  <rect width="1200" height="850" fill="#f8fafc"/>
+  <rect x="40" y="40" width="1120" height="770" fill="none" stroke="#cbd5e1" stroke-width="6"/>
+  <rect x="62" y="62" width="1076" height="726" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="600" y="230" fill="#334155" font-family="Georgia, serif" font-size="64" text-anchor="middle">Certificate</text>
+  <text x="600" y="300" fill="#64748b" font-family="Arial, sans-serif" font-size="26" text-anchor="middle" letter-spacing="6">OF COMPLETION</text>
+  <line x1="350" y1="430" x2="850" y2="430" stroke="#94a3b8" stroke-width="2"/>
+  <text x="600" y="415" fill="#94a3b8" font-family="Georgia, serif" font-size="40" text-anchor="middle" font-style="italic">Your Name</text>
+  <text x="600" y="520" fill="#94a3b8" font-family="Arial, sans-serif" font-size="26" text-anchor="middle">Replace with your certificate image</text>
+  <circle cx="600" cy="660" r="56" fill="none" stroke="#f59e0b" stroke-width="6"/>
+  <circle cx="600" cy="660" r="40" fill="#fde68a"/>
+</svg>
